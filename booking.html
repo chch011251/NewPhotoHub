@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองคิวถ่ายภาพ | PhotoHub</title>
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+<header>
+    <h1>PhotoHub</h1>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="index.html#portfolio">ผลงาน</a>
+        <a href="booking.html">จองคิวถ่ายภาพ</a>
+    </nav>
+</header>
+
+<main class="booking-container">
+
+    <h2>จองคิวถ่ายภาพ</h2>
+    <p class="subtitle">เลือกวันและเวลาที่คุณต้องการ</p>
+
+    <form id="bookingForm">
+
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" id="name" required>
+
+        <label>เบอร์โทรศัพท์</label>
+        <input type="tel" id="phone"
+               pattern="[0-9]{9,10}" required>
+
+        <label>ประเภทการถ่ายภาพ</label>
+        <select id="type" required>
+            <option value="">-- เลือกประเภทงาน --</option>
+            <option value="Portrait">Portrait</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Graduation">Graduation</option>
+            <option value="Event">Event</option>
+            <option value="Other">อื่น ๆ</option>
+        </select>
+
+        <label>วันที่ต้องการจอง</label>
+        <input type="date" id="date" required>
+
+        <label>เวลาที่ต้องการจอง</label>
+        <select id="time" required>
+            <option value="">-- เลือกเวลา --</option>
+            <option value="07:00">07:00 น.</option>
+            <option value="09:00">09:00 น.</option>
+            <option value="10:00">10:00 น.</option>
+            <option value="11:00">11:00 น.</option>
+            <option value="13:00">13:00 น.</option>
+            <option value="14:00">14:00 น.</option>
+            <option value="15:00">15:00 น.</option>
+            <option value="16:00">16:00 น.</option>
+        </select>
+
+        <label>ช่องทางการติดต่อพูดคุยกับลูกค้า</label>
+        <textarea id="details"></textarea>
+
+        <button type="submit">ยืนยันการจองคิว</button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <a href="index.html" class="back">← กลับหน้าหลัก</a>
+
+</main>
+
+<footer>
+    <p>© 2026 PhotoHub Photography</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="booking.js"></script>
+
+</body>
+</html>
+

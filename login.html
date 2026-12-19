@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoHub | Admin Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <main class="login-container">
+
+        <h1>PhotoHub Admin</h1>
+        <p>เข้าสู่ระบบจัดการเว็บไซต์</p>
+
+        <form id="loginForm">
+
+            <label for="email">อีเมล</label>
+            <input type="email" id="email"
+                placeholder="กรอกอีเมล"
+                autocomplete="username" required>
+
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password"
+                placeholder="กรอกรหัสผ่าน"
+                autocomplete="current-password" required>
+
+            <button type="submit">เข้าสู่ระบบ</button>
+
+        </form>
+
+        <div id="message" role="status"></div>
+
+        <a href="index.html">กลับหน้าเว็บไซต์</a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="login.js"></script>
+
+</body>
+</html>

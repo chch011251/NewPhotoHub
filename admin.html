@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoHub | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+    <h1>PhotoHub Admin</h1>
+
+    <nav>
+        <a href="admin.html">จัดการคิวจอง</a>
+        <a href="portfolio-admin.html">จัดการภาพผลงาน</a>
+        <a href="index.html">ดูเว็บไซต์</a>
+        <a href="photographer-admin.html">
+    จัดการโปรไฟล์ช่างภาพ
+</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h2>จัดการรายการจองคิว</h2>
+    <p class="subtitle">ตรวจสอบและจัดการคิวถ่ายภาพทั้งหมด</p>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>รายการจองทั้งหมด</h3>
+            <p id="totalBookings">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>รอยืนยัน</h3>
+            <p id="pendingBookings">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>ยืนยันแล้ว</h3>
+            <p id="confirmedBookings">0</p>
+        </div>
+    </section>
+
+    <section class="booking-section">
+        <h2>รายการจองของลูกค้า</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="ค้นหาชื่อลูกค้า..."
+        >
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ชื่อลูกค้า</th>
+                        <th>เบอร์โทร</th>
+                        <th>ประเภทงาน</th>
+                        <th>วันที่</th>
+                        <th>เวลา</th>
+                        <th>สถานะ</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingList"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage">ยังไม่มีรายการจอง</p>
+    </section>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
+
+

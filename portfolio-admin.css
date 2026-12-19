@@ -1,0 +1,191 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+}
+
+header {
+    background: #000;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.upload-section,
+.portfolio-section {
+    background: #222;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #555;
+    background: #333;
+    color: white;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input[type="file"] {
+    padding: 20px;
+    border: 2px dashed #666;
+}
+
+#preview {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#uploadButton {
+    width: 100%;
+    background: white;
+    color: black;
+    margin-top: 20px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#portfolioList {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.photo-card {
+    background: #303030;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 15px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.photo-card h3 {
+    margin-bottom: 10px;
+}
+
+.edit-btn {
+    background: #444;
+    color: white;
+    margin: 5px;
+}
+
+.delete-btn {
+    background: #b91c1c;
+    color: white;
+    margin: 5px;
+}
+
+.success {
+    color: #4ade80;
+}
+
+.error {
+    color: #ff6666;
+}
+
+#emptyMessage {
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #aaa;
+    padding: 25px;
+    background: black;
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .upload-section,
+    .portfolio-section {
+        padding: 18px;
+    }
+
+    #portfolioList {
+        grid-template-columns: 1fr;
+    }
+}

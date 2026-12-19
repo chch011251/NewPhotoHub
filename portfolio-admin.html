@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoHub | จัดการภาพผลงาน</title>
+    <link rel="stylesheet" href="portfolio-admin.css">
+</head>
+<body>
+
+    <header>
+        <h1>PhotoHub Admin</h1>
+
+        <nav>
+            <a href="admin.html">จัดการคิวจอง</a>
+            <a href="index.html">ดูเว็บไซต์</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h2>จัดการภาพผลงาน</h2>
+        <p class="subtitle">
+            เพิ่ม แก้ไข และลบภาพผลงานของคุณ
+        </p>
+
+        <section class="upload-section">
+
+            <h2>เพิ่มภาพผลงานใหม่</h2>
+
+            <form id="uploadForm">
+
+                <label for="photoTitle">ชื่อผลงาน</label>
+                <input type="text" id="photoTitle"
+                    placeholder="กรอกชื่อผลงาน" required>
+
+                <label for="photoDescription">
+                    รายละเอียดผลงาน
+                </label>
+
+                <textarea id="photoDescription"
+                    placeholder="รายละเอียดเพิ่มเติม"></textarea>
+
+                <label for="photoFile">เลือกรูปภาพ</label>
+
+                <input type="file" id="photoFile"
+                    accept="image/jpeg,image/png,image/webp"
+                    required>
+
+                <img id="preview" alt="ตัวอย่างภาพ"
+                    hidden>
+
+                <button type="submit" id="uploadButton">
+                    อัปโหลดภาพผลงาน
+                </button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+        <section class="portfolio-section">
+
+            <h2>ภาพผลงานทั้งหมด</h2>
+
+            <div id="portfolioList"></div>
+
+            <p id="emptyMessage">
+                ยังไม่มีรายการผลงาน
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 PhotoHub Photography</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="portfolio-admin.js"></script>
+
+</body>
+</html>

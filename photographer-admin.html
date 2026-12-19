@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoHub | จัดการโปรไฟล์ช่างภาพ</title>
+    <link rel="stylesheet" href="photographer-admin.css">
+</head>
+<body>
+
+    <header>
+        <h1>PhotoHub Admin</h1>
+        <nav>
+            <a href="admin.html">จัดการคิว</a>
+            <a href="portfolio-admin.html">จัดการผลงาน</a>
+            <a href="index.html">ดูเว็บไซต์</a>
+            <a href="photographer-admin.html">
+    จัดการโปรไฟล์ช่างภาพ
+</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h2>จัดการโปรไฟล์ช่างภาพ</h2>
+        <p>แก้ไขข้อมูลและรูปโปรไฟล์บนเว็บไซต์</p>
+
+        <form id="profileForm">
+
+            <div class="profile-preview">
+                <img id="preview" alt="รูปโปรไฟล์" hidden>
+            </div>
+
+            <label for="profileFile">เปลี่ยนรูปโปรไฟล์</label>
+            <input type="file" id="profileFile"
+                accept="image/jpeg,image/png,image/webp">
+
+            <label for="name">ชื่อช่างภาพ</label>
+            <input type="text" id="name" required>
+
+            <label for="bio">ประวัติและรายละเอียด</label>
+            <textarea id="bio" rows="5"></textarea>
+
+            <label for="specialties">ความถนัดในการถ่ายภาพ</label>
+            <textarea id="specialties" rows="3"></textarea>
+
+            <label for="contact">ช่องทางการติดต่อ</label>
+            <textarea id="contact" rows="3"></textarea>
+
+            <button type="submit" id="saveButton" disabled>
+                บันทึกการเปลี่ยนแปลง
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="photographer-admin.js"></script>
+
+</body>
+</html>

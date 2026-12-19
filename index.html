@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoHub | Photography Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Mick Sun Photos</h1>
+
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="#about">รู้จักช่างภาพ</a>
+        <a href="#portfolio">ผลงาน</a>
+        <a href="booking.html">จองคิวถ่ายภาพ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Capture Your Moments</h2>
+    <p>เก็บทุกความทรงจำ ผ่านภาพถ่ายของเรา</p>
+    <a href="booking.html" class="btn">จองคิวถ่ายภาพ</a>
+</section>
+
+<!-- ส่วนแนะนำช่างภาพ -->
+
+<section id="about" class="about">
+
+    <div class="about-container">
+
+        <div class="profile-image">
+            <img id="photographerImage"
+                 src="images/12513.jpg"
+                 alt="รูปช่างภาพ">
+        </div>
+
+        <div class="about-info">
+
+            <span class="about-label">ABOUT ME</span>
+
+            <h2>รู้จักช่างภาพ</h2>
+
+            <h3 id="photographerName">
+                Mick Sun Photos
+            </h3>
+
+            <p class="photographer-role">
+                Photographer & Visual Storyteller
+            </p>
+
+            <p id="photographerBio"></p>
+
+            <div class="specialties"
+                 id="photographerSpecialties">
+            </div>
+
+            <p id="photographerContact"></p>
+
+            <a href="booking.html" class="about-btn">
+                จองคิวถ่ายภาพ
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ส่วนแสดงภาพผลงาน -->
+
+<section id="portfolio" class="portfolio">
+
+    <h2>Our Portfolio</h2>
+
+    <p>รวมผลงานการถ่ายภาพของเรา</p>
+
+    <div class="gallery" id="gallery">
+
+        <img src="images/photo1.jpg" alt="ผลงานภาพที่ 1">
+        <img src="images/IMG_7015.jpg" alt="ผลงานภาพที่ 2">
+        <img src="images/12510.jpg" alt="ผลงานภาพที่ 3">
+        <img src="images/12509.jpg" alt="ผลงานภาพที่ 4">
+        <img src="images/12511_0.jpg" alt="ผลงานภาพที่ 5">
+        <img src="images/12512_0.jpg" alt="ผลงานภาพที่ 6">
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 PhotoHub Photography</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
