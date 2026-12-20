@@ -61,6 +61,49 @@
 
         </section>
 
+<section class="upload-section" id="editSection" hidden>
+
+    <h2>แก้ไขภาพผลงาน</h2>
+
+    <form id="editForm">
+
+        <input type="hidden" id="editPhotoId">
+
+        <label for="editTitle">ชื่อผลงาน</label>
+        <input type="text" id="editTitle" required>
+
+        <label for="editDescription">รายละเอียดผลงาน</label>
+        <textarea id="editDescription"></textarea>
+
+        <label>รูปภาพปัจจุบัน</label>
+        <img id="currentPhoto" alt="รูปภาพปัจจุบัน"
+            style="width:100%; max-height:300px; object-fit:contain;">
+
+        <label for="editFile">เลือกรูปภาพใหม่</label>
+        <input type="file" id="editFile"
+            accept="image/jpeg,image/png,image/webp">
+
+        <p>หากไม่เลือกรูปใหม่ ระบบจะใช้รูปเดิม</p>
+
+        <img id="editPreview" alt="ตัวอย่างรูปใหม่"
+            style="width:100%; max-height:300px; object-fit:contain;"
+            hidden>
+
+        <button type="submit" id="saveEditButton">
+            บันทึกการแก้ไข
+        </button>
+
+        <button type="button" id="cancelEditButton">
+            ยกเลิก
+        </button>
+
+    </form>
+
+    <p id="editMessage" role="status"></p>
+
+</section>
+
+
         <section class="portfolio-section">
 
             <h2>ภาพผลงานทั้งหมด</h2>

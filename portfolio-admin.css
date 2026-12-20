@@ -189,3 +189,118 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* ระบบแก้ไขภาพผลงาน */
+
+[hidden] {
+    display: none !important;
+}
+
+#editSection {
+    border: 1px solid #555;
+    scroll-margin-top: 20px;
+}
+
+#currentPhoto,
+#editPreview {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    background: #181818;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+#saveEditButton {
+    width: 100%;
+    background: white;
+    color: black;
+    margin-top: 20px;
+    min-height: 48px;
+}
+
+#cancelEditButton {
+    width: 100%;
+    background: #444;
+    color: white;
+    margin-top: 10px;
+    min-height: 48px;
+}
+
+#editMessage {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ตกแต่งการ์ดภาพผลงาน */
+
+.portfolio-card {
+    background: #303030;
+    border-radius: 12px;
+    padding: 15px;
+    overflow: hidden;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.portfolio-card h3 {
+    margin: 15px 0 10px;
+}
+
+.portfolio-card p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.portfolio-card button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+}
+
+.portfolio-card button:first-of-type {
+    background: #444;
+    color: white;
+}
+
+.portfolio-card button:last-of-type {
+    background: #b91c1c;
+    color: white;
+}
+
+/* รองรับหน้าจอมือถือ */
+
+@media (max-width: 600px) {
+
+    #editSection {
+        padding: 15px;
+    }
+
+    #currentPhoto,
+    #editPreview {
+        max-height: 250px;
+    }
+
+    #editFile {
+        padding: 12px;
+        min-width: 0;
+    }
+
+    .portfolio-card img {
+        height: 240px;
+    }
+
+    #editForm input,
+    #editForm textarea {
+        font-size: 16px;
+    }
+
+}

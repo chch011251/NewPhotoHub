@@ -81,11 +81,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             .order("created_at", { ascending: false });
 
         if (error) {
-            console.error("โหลดภาพไม่สำเร็จ", error);
-            return;
-        }
+    console.error("โหลดภาพไม่สำเร็จ", error);
+    return;
+}
 
-        data.forEach(photo => {
+gallery.innerHTML = "";
+
+data.forEach(photo => {
 
             const img = document.createElement("img");
 

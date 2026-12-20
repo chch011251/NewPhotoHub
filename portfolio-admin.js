@@ -222,36 +222,210 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     }
 
-    // แก้ไขชื่อและรายละเอียด
-    async function editPhoto(photo) {
+    
+// ระบบแก้ไขและเปลี่ยนรูปภาพ
+const editSection = document.getElementById("editSection");
+const editForm = document.getElementById("editForm");
+const editTitle = document.getElementById("editTitle");
+const editDescription = document.getElementById("editDescription");
+const editFile = document.getElementById("editFile");
+const currentPhoto = document.getElementById("currentPhoto");
+const editPreview = document.getElementById("editPreview");
+const saveEditButton = document.getElementById("saveEditButton");
+const cancelEditButton = document.getElementById("cancelEditButton");
+const editMessage = document.getElementById("editMessage");
 
-        const title = prompt("แก้ไขชื่อผลงาน", photo.title);
+let selectedPhoto = null;
+let editPreviewUrl = null;
 
-        if (title === null || !title.trim()) return;
+function showEditMessage(text, success = true) {
+    editMessage.textContent = text;
+    editMessage.style.color = success ? "#4ade80" : "#f87171";
+}
 
-        const description = prompt(
-            "แก้ไขรายละเอียด",
-            photo.description || ""
+function clearEditPreview() {
+    if (editPreviewUrl) {
+        URL.revokeObjectURL(editPreviewUrl);
+        editPreviewUrl = null;
+    }
+
+    editPreview.hidden = true;
+    editPreview.removeAttribute("src");
+}
+
+// เปิดฟอร์มแก้ไข
+function editPhoto(photo) {
+
+    selectedPhoto = photo;
+
+    editForm.reset();
+    clearEditPreview();
+
+    document.getElementById("editPhotoId").value = photo.id;
+
+    editTitle.value = photo.title;
+    editDescription.value = photo.description || "";
+    currentPhoto.src = photo.image_url;
+
+    showEditMessage("");
+
+    editSection.hidden = false;
+
+    editSection.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// แสดงตัวอย่างรูปใหม่
+editFile.addEventListener("change", function () {
+
+    clearEditPreview();
+
+    const file = editFile.files[0];
+
+    if (!file) return;
+
+    if (!validateFile(file)) {
+        editFile.value = "";
+        showEditMessage(
+            "กรุณาเลือก JPG, PNG หรือ WEBP ไม่เกิน 5 MB",
+            false
         );
+        return;
+    }
 
-        if (description === null) return;
+    editPreviewUrl = URL.createObjectURL(file);
+    editPreview.src = editPreviewUrl;
+    editPreview.hidden = false;
 
-        const { error } = await supabaseClient
-            .from("portfolio")
-            .update({
-                title: title.trim(),
-                description: description.trim()
-            })
-            .eq("id", photo.id);
+    showEditMessage("");
+});
 
-        if (error) {
-            showMessage(error.message, false);
-            return;
+// ปิดฟอร์มแก้ไข
+function closeEditForm() {
+
+    editForm.reset();
+    clearEditPreview();
+
+    editSection.hidden = true;
+    selectedPhoto = null;
+
+    showEditMessage("");
+}
+
+// ยกเลิกการแก้ไข
+cancelEditButton.addEventListener("click", closeEditForm);
+
+// บันทึกการแก้ไข
+editForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    if (!selectedPhoto) return;
+
+    const photo = selectedPhoto;
+    const title = editTitle.value.trim();
+    const description = editDescription.value.trim();
+    const file = editFile.files[0];
+
+    if (!title) {
+        showEditMessage("กรุณากรอกชื่อผลงาน", false);
+        return;
+    }
+
+    if (file && !validateFile(file)) {
+        showEditMessage("ไฟล์ภาพไม่ถูกต้อง", false);
+        return;
+    }
+
+    saveEditButton.disabled = true;
+    cancelEditButton.disabled = true;
+    saveEditButton.textContent = "กำลังบันทึก...";
+
+    let newPath = null;
+    let saved = false;
+    let imageUrl = photo.image_url;
+
+    try {
+
+        // อัปโหลดรูปใหม่ถ้ามี
+        if (file) {
+
+            const extensions = {
+                "image/jpeg": "jpg",
+                "image/png": "png",
+                "image/webp": "webp"
+            };
+
+            const fileName =
+                crypto.randomUUID() + "." + extensions[file.type];
+
+            const { error: uploadError } =
+                await supabaseClient.storage
+                    .from(BUCKET)
+                    .upload(fileName, file, {
+                        contentType: file.type,
+                        upsert: false
+                    });
+
+            if (uploadError) throw uploadError;
+
+            newPath = fileName;
+
+            const { data } = supabaseClient.storage
+                .from(BUCKET)
+                .getPublicUrl(fileName);
+
+            imageUrl = data.publicUrl;
         }
 
-        showMessage("แก้ไขผลงานสำเร็จ");
+        // อัปเดตข้อมูลในฐานข้อมูล
+        const { error: updateError } =
+            await supabaseClient
+                .from("portfolio")
+                .update({
+                    title: title,
+                    description: description,
+                    image_url: imageUrl
+                })
+                .eq("id", photo.id)
+                .select("id")
+                .single();
+
+        if (updateError) throw updateError;
+
+        saved = true;
+
+        closeEditForm();
+
+        showMessage("แก้ไขภาพผลงานสำเร็จ!");
+
         await loadPortfolio();
+
+    } catch (error) {
+
+        if (newPath && !saved) {
+            await supabaseClient.storage
+                .from(BUCKET)
+                .remove([newPath]);
+        }
+
+        console.error(error);
+
+        showEditMessage(
+            "เกิดข้อผิดพลาด: " + error.message,
+            false
+        );
+
+    } finally {
+
+        saveEditButton.disabled = false;
+        cancelEditButton.disabled = false;
+        saveEditButton.textContent = "บันทึกการแก้ไข";
+
     }
+});
+
 
     // ลบภาพผลงาน
     async function deletePhoto(photo) {
