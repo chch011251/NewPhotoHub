@@ -20,14 +20,27 @@ document.addEventListener("DOMContentLoaded", async function () {
         message.style.color = success ? "#4ade80" : "#f87171";
     }
 
-    // ตรวจสอบบัญชีแอดมิน
-    const { data: { user }, error: authError } =
-        await supabaseClient.auth.getUser();
+   
+// ตรวจสอบบัญชีแอดมิน
+const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
 
-    if (authError || !user || user.id !== ADMIN_ID) {
-        window.location.replace("login.html");
-        return;
-    }
+if (authError || !user) {
+    window.location.replace("login.html");
+    return;
+}
+
+// ตรวจสอบสิทธิ์จาก Supabase
+const { data: isAdmin, error: adminError } =
+    await supabaseClient.rpc("is_admin");
+
+if (adminError || isAdmin !== true) {
+    console.error("ตรวจสอบสิทธิ์ไม่สำเร็จ", adminError);
+    alert("บัญชีนี้ไม่มีสิทธิ์แอดมิน");
+    window.location.replace("login.html");
+    return;
+}
+
 
     // ตรวจสอบไฟล์ภาพ
     function validateFile(file) {

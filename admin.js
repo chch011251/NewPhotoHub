@@ -16,6 +16,17 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
     }
 
+// ตรวจสอบสิทธิ์แอดมิน
+const { data: isAdmin, error: adminError } =
+    await supabaseClient.rpc("is_admin");
+
+if (adminError || isAdmin !== true) {
+    alert("บัญชีนี้ไม่มีสิทธิ์แอดมิน");
+    window.location.replace("login.html");
+    return;
+}
+
+
     // อ่านข้อมูลจาก Supabase
     async function loadBookings() {
 
