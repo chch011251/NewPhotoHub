@@ -97,6 +97,7 @@ if (adminError || isAdmin !== true) {
             const values = [
                 booking.name,
                 booking.phone,
+                booking.details || "-",
                 booking.type,
                 booking.date,
                 booking.time.slice(0, 5),
