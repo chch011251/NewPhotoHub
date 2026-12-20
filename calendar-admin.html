@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปฏิทินคิวงาน | Mick Sun Photos</title>
+    <link rel="stylesheet" href="calendar-admin.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Mick Sun Photos</h1>
+        <p>ระบบปฏิทินจัดการคิวถ่ายภาพ</p>
+        <a href="admin.html" class="back-btn">
+            กลับหน้าแอดมิน
+        </a>
+    </header>
+
+    <main class="container" id="calendarContent" hidden>
+
+        <section class="summary">
+            <div class="summary-card">
+                <p>คิวทั้งหมด</p>
+                <h2 id="totalBookings">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>รอยืนยัน</p>
+                <h2 id="pendingBookings">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>ยืนยันแล้ว</p>
+                <h2 id="confirmedBookings">0</h2>
+            </div>
+        </section>
+
+        <section class="calendar-section">
+
+            <div class="calendar-header">
+                <button id="prevMonth">❮</button>
+                <h2 id="monthYear"></h2>
+                <button id="nextMonth">❯</button>
+            </div>
+
+            <button id="todayButton">กลับมาวันนี้</button>
+
+            <div class="weekdays">
+                <div>อา.</div>
+                <div>จ.</div>
+                <div>อ.</div>
+                <div>พ.</div>
+                <div>พฤ.</div>
+                <div>ศ.</div>
+                <div>ส.</div>
+            </div>
+
+            <div id="calendarDays" class="calendar-days"></div>
+
+            <div class="legend">
+                <span>🟢 ยืนยันแล้ว</span>
+                <span>🟡 รอยืนยัน</span>
+            </div>
+
+        </section>
+
+        <section class="booking-section">
+            <h2 id="selectedDate">รายละเอียดคิวงาน</h2>
+            <div id="dailyBookings"></div>
+        </section>
+
+        <p id="calendarMessage"></p>
+
+    </main>
+
+    <p id="loadingMessage">กำลังตรวจสอบสิทธิ์แอดมิน...</p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="calendar-admin.js"></script>
+
+</body>
+</html>

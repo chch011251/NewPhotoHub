@@ -1,0 +1,305 @@
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: #ffffff;
+}
+
+/* ส่วนหัว */
+.header {
+    background: #191919;
+    text-align: center;
+    padding: 30px 15px;
+    border-bottom: 1px solid #333;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header p {
+    color: #aaaaaa;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* พื้นที่หลัก */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* สรุปจำนวนคิว */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.summary-card p {
+    color: #bbbbbb;
+    margin: 0;
+}
+
+.summary-card h2 {
+    font-size: 32px;
+    margin: 12px 0 0;
+}
+
+#pendingBookings {
+    color: #facc15;
+}
+
+#confirmedBookings {
+    color: #4ade80;
+}
+
+/* ปฏิทิน */
+.calendar-section {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.calendar-header h2 {
+    text-align: center;
+    font-size: 22px;
+}
+
+button {
+    border: none;
+    background: #333333;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #484848;
+}
+
+#todayButton {
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.weekdays {
+    text-align: center;
+    color: #aaaaaa;
+    margin-bottom: 12px;
+}
+
+.calendar-day {
+    min-height: 85px;
+    background: #262626;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px 4px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.calendar-day:hover {
+    background: #393939;
+}
+
+.calendar-day.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+.calendar-day.today {
+    border: 2px solid #888888;
+}
+
+.calendar-day.selected {
+    border: 2px solid white;
+    background: #404040;
+}
+
+.day-number {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.day-indicators {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.dot.confirmed {
+    background: #4ade80;
+}
+
+.dot.pending {
+    background: #facc15;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* รายละเอียดคิวงาน */
+.booking-section {
+    margin-top: 25px;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.booking-card {
+    background: #292929;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 12px;
+    border-left: 4px solid #888;
+    overflow-wrap: anywhere;
+}
+
+.booking-card.confirmed {
+    border-left-color: #4ade80;
+}
+
+.booking-card.pending {
+    border-left-color: #facc15;
+}
+
+.booking-card p {
+    margin: 8px 0;
+    color: #dddddd;
+}
+
+.status-confirmed {
+    color: #4ade80;
+}
+
+.status-pending {
+    color: #facc15;
+}
+
+.empty-message,
+#loadingMessage,
+#calendarMessage {
+    text-align: center;
+    color: #aaaaaa;
+    padding: 20px;
+}
+
+/* รองรับมือถือ */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .summary {
+        gap: 8px;
+    }
+
+    .summary-card {
+        padding: 15px 5px;
+    }
+
+    .summary-card p {
+        font-size: 12px;
+    }
+
+    .summary-card h2 {
+        font-size: 25px;
+    }
+
+    .calendar-section {
+        padding: 10px;
+    }
+
+    .calendar-header h2 {
+        font-size: 18px;
+    }
+
+    .calendar-days,
+    .weekdays {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 55px;
+        padding: 6px 2px;
+    }
+
+    .day-number {
+        font-size: 14px;
+    }
+
+    .dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .booking-section {
+        padding: 15px;
+    }
+}
